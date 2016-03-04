@@ -5,7 +5,7 @@ The pyro.base package init file contains the most basic functions, classes, type
 ## `config (path, data=None)`
 The config function reads and writes JSON data from text files on disk. If the second argument 'data' is specified, it must be a python object to be written to the file specified by the first argument, 'path'. If the second argument is not included, the file at 'path' will be read, parsed, and returned as a python object.
 
-Example:
+**Example:**
     from pyro import base
     
     # write dict to config file as JSON
@@ -26,7 +26,9 @@ The config function returns an object as specified by arguments and keyword args
 
 ### create by string description
 The create function can accept a string description of a class as the 'conf' argument, and any additional required arguments (as well as keyword args).
-**Example - create a Path object that points to the parent directory:**
+
+**Example** - create a Path object that points to the parent directory:
+
     from pyro import base
     p = base.create('pyro.base.Path', '..')
     print (p.path) # print the parent directory's path
@@ -35,7 +37,7 @@ The create function can accept a string description of a class as the 'conf' arg
 ### create with config dict
 The 'conf' argument may also be a python dict containing a 'type' key and (optionally) 'args' and 'kwargs' keys, which will be passed to the given object's constructor when it's created.
 
-**Example - Create an object given a configuration dict:**
+**Example** - Create an object given a configuration dict:
 
     from pyro import base
     conf = dict(type='pyro.base.Path', args=['../..'])
@@ -46,7 +48,7 @@ The 'conf' argument may also be a python dict containing a 'type' key and (optio
 ### create with config file path
 If the 'conf' argument is a string that represents the path to an existing file, that file will be taken as a config file. Config files given to the create() function should be the JSON (or python) text representation of a dict with keys 'type', 'args', and 'kwargs' (see above).
 
-**Example - Create an object given a configuration file path**
+**Example** - Create an object given a configuration file path
 
     from pyro import base
     
@@ -62,7 +64,7 @@ If the 'conf' argument is a string that represents the path to an existing file,
 ### create in other ways
 Built-in python classes can also be created.
 
-**Examples**
+**Example**
 
     from pyro import base
     
