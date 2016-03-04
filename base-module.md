@@ -2,7 +2,7 @@ The pyro.base package init file contains the most basic functions, classes, type
 
 # Functions
 
-## config (path, data=None)
+## `config (path, data=None)`
 The config function reads and writes JSON data from text files on disk. If the second argument 'data' is specified, it must be a python object to be written to the file specified by the first argument, 'path'. If the second argument is not included, the file at 'path' will be read, parsed, and returned as a python object.
 
 Example:
@@ -20,7 +20,7 @@ When reading, the config function can parse text files in the form of the python
 
 
 
-## create (conf, *args, **kwargs)
+## `create (conf, *args, **kwargs)`
 
 The config function returns an object as specified by arguments and keyword args. There are several ways to use create, some of which are documented by example below.
 
@@ -36,6 +36,7 @@ The create function can accept a string description of a class as the 'conf' arg
 The 'conf' argument may also be a python dict containing a 'type' key and (optionally) 'args' and 'kwargs' keys, which will be passed to the given object's constructor when it's created.
 
 **Example - Create an object given a configuration dict:**
+
     from pyro import base
     conf = dict(type='pyro.base.Path', args=['../..'])
     gp = base.create(conf)
@@ -46,6 +47,7 @@ The 'conf' argument may also be a python dict containing a 'type' key and (optio
 If the 'conf' argument is a string that represents the path to an existing file, that file will be taken as a config file. Config files given to the create() function should be the JSON (or python) text representation of a dict with keys 'type', 'args', and 'kwargs' (see above).
 
 **Example - Create an object given a configuration file path**
+
     from pyro import base
     
     # write a config file for the sake of this example
@@ -61,12 +63,13 @@ If the 'conf' argument is a string that represents the path to an existing file,
 Built-in python classes can also be created.
 
 **Examples**
+
     from pyro import base
     
-    # create a string by string
+    # create by string...
     print (base.create('str', "this is a string!"))
     
-    # this could be handy in a config file
+    # ...could be handy in a config file
     conf = dict(type="datetime.timedelta", kwargs=dict(hours=9, minutes=4))
     print (base.create(conf))
 
