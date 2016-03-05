@@ -114,3 +114,39 @@ Return current exception's traceback as a list.
 The xdata function is intended for use within an except clause. It's job is to package built-in exception data along with additional data in a dict that can be used by the software for self-analysis.  It merges any given keyword args, exception type, args, and traceback values with the given dict 'rdata', placing all information into a new dict suitable for display by the Debug class, then returns the dict.
 
 
+
+# Classes
+
+
+## `Path(object)`
+
+The base.Path class represents a file system paths, providing information about the path's object and facilitating the opening, reading, and writing of files. To create a Path object, pass a full or partial path to the `Path()` constructor.
+
+Example:
+
+    from pyro import base
+    myPath = base.Path("~/Documents/mystuff.txt")
+    
+
+### parent property
+
+The parent property returns the absolute path of this object's parent directory.
+
+    from pyro import base
+    myPath = base.Path("~/Documents/mystuff.txt")
+    print (myPath.parent)
+    
+
+### path property
+
+The path property returns the absolute path set for this Path object. The path of an object may be changed by setting the path property.
+
+    print  (myPath.path)
+    myPath.path = myPath.parent
+    print  (myPath.path)
+    
+
+### `exists(self, path=None)`
+
+Returns True if the path of this Path object exists in the file system, else False. If a `path` argument is included, the given path is checked instead. If the path is relative, it is checked relative to this Path object's current path.
+
