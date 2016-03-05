@@ -95,3 +95,22 @@ Returns True if the given object 'x' is a proxy, else False.
 
 Return argument 'o' if it's a proxy, else create and return a proxy to o.
 
+
+
+# Debug Functions
+
+### debug(debug=True, showtb=False)
+
+Pyro exceptions typically pack as much data as possible into a dict to facilitate more informative debugging and logging messages as well as a control/sense/response style of analysis and reaction. Unfortunately, python's default exception handling doesn't display this style of error information in an easy-to-read way, so an optional exception handling hook is included in the base module to help with debugging in the interpreter.
+
+The debug function controls a specialized debug hook that shows uncaught exceptions in a nice format. Call `debug(True)` to start using the base module's debug hook, and `debug(False)` to go back to normal. If second argument showtb is True, a traceback will be printed after debug data is displayed by the exception hook.
+
+### tracebk()
+
+Return current exception's traceback as a list.
+
+### xdata(rdata={}, **k)
+
+The xdata function is intended for use within an except clause. It's job is to package built-in exception data along with additional data in a dict that can be used by the software for self-analysis.  It merges any given keyword args, exception type, args, and traceback values with the given dict 'rdata', placing all information into a new dict suitable for display by the Debug class, then returns the dict.
+
+
