@@ -105,9 +105,11 @@ Pyro exceptions typically pack as much data as possible into a dict to facilitat
 
 The debug function controls a specialized debug hook that shows uncaught exceptions in a nice format. Call `debug(True)` to start using the base module's debug hook, and `debug(False)` to go back to normal. If second argument showtb is True, a traceback will be printed after debug data is displayed by the exception hook.
 
+
 ### tracebk()
 
 Return current exception's traceback as a list.
+
 
 ### xdata(rdata={}, **k)
 
@@ -150,3 +152,79 @@ The path property returns the absolute path set for this Path object. The path o
 
 Returns True if the path of this Path object exists in the file system, else False. If a `path` argument is included, the given path is checked instead. If the path is relative, it is checked relative to this Path object's current path.
 
+
+### `isfile(self, path=None)`
+
+Returns True if path is a directory.
+	
+
+### `isdir(self, path=None)`
+
+Returns True if path is a directory.
+
+
+### `islink(self, path=None)`
+
+Returns True if path is a symbolic link.
+
+	
+### `ismount(self, path=None)`
+
+Returns True if path is a mount point.
+
+	
+### `touch(self, path=None, times=None)`
+
+Touch file at path. Arg times applies to os.utime().
+
+	
+### `merge(self, path)`
+
+Returns the given path relative to self.path.
+
+
+
+### `open(self, mode='r', **k)`
+
+Open file at self.path with codecs.open(), or with the built-in open function if mode includes a 'b'. All kwargs are passed for either option, so use only those that are appropriate to the given mode.
+
+IMPORTANT:
+ * Returns an open file pointer; Close it when you're done. 
+ * To read binary data: theFile.read(mode="rb")
+ * To read unicode text: theFile.read(encoding="<encoding>")
+ * To write binary data: theFile.write(theBytes, mode="wb")
+ * To write unicode text: theFile.write(s, encoding="<encoding>")
+
+With mode "r" or "w", codecs automatically read/write the BOM
+where appropriate (assuming you specify the right encoding). 
+However, if you have text to save as encoded bytes, you can 
+do the following so as to save BOM and bytes as encoded:
+
+    theFile.write(theBytes, mode="wb")
+		
+This insures that byte string (already encoded) are written "as-is", including the BOM if any, and can be read by:
+
+    s = theFile.read(encoding="<encoding>")
+
+
+### `reader(self, mode="r", **k)`
+
+Open file at self.path and return a Reader.
+
+
+### `writer(self, mode="w", **k)`
+
+Open file at self.path and return a Writer.
+
+### classmethod `expand(cls, path=None, **k)`
+
+Returns an absolute path for the given argument 'path'.
+
+Keyword 'affirm' lets you assign (or restrict) actions to be taken if the given path does not exist. 
+ * checkpath - default; raise if parent path does not exist.
+ * checkdir - raise if full given path does not exist.
+ * makepath - create parent path as directory if none exists.
+ * makedirs - create full path as directory if none exists.
+ * touch - create a file at the given path if none exists.
+
+To ignore all validation, pass affirm=None.
