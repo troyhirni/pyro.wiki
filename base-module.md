@@ -9,7 +9,7 @@ Contents:
 
 # Functions
 
-##### `config (path, data=None)`
+###### `config (path, data=None)`
 The config function reads and writes JSON data from text files on disk. If the second argument 'data' is specified, it must be a python object to be written to the file specified by the first argument, 'path'. If the second argument is not included, the file at 'path' will be read, parsed, and returned as a python object.
 
     from pyro import base
@@ -21,16 +21,18 @@ The config function reads and writes JSON data from text files on disk. If the s
     options = base.config('options.conf')
     
 
-**NOTES:**
+**NOTES:** 
 When reading, the config function can parse text files in the form of the python text representation of a python object (such as dict, array, string, integer, etc...) This is very convenient if you want to include comments in your config files. Note also that when config() writes data, the result is a pure JSON text file so the comments will be lost and python symbols such as 'None' and 'true' will be converted to their JSON equivalent (eg..., 'null', 'true', etc...)
 
+***
 
-##### `create (conf, *args, **kwargs)`
+
+###### `create (conf, *args, **kwargs)`
 
 The config function returns an object as specified by arguments and keyword args. There are several ways to use create, some of which are documented by example below.
 
 
-#### create by string description
+##### create by string description
 The create function can accept a string description of a class as the 'conf' argument, and any additional required arguments (as well as keyword args).
 
     # Create a Path object that points to the parent directory:
@@ -39,7 +41,7 @@ The create function can accept a string description of a class as the 'conf' arg
     print (p.path) # print the parent directory's path
     
 
-#### create with config dict
+##### create with config dict
 The 'conf' argument may also be a python dict containing a 'type' key and (optionally) 'args' and 'kwargs' keys, which will be passed to the given object's constructor when it's created.
 
     # Create an object given a configuration dict:
@@ -49,7 +51,7 @@ The 'conf' argument may also be a python dict containing a 'type' key and (optio
     print (gp.path) # print the grandparent's path
     
 
-#### create with config file path
+##### create with config file path
 If the 'conf' argument is a string that represents the path to an existing file, that file will be taken as a config file. Config files given to the create() function should be the JSON (or python) text representation of a dict with keys 'type', 'args', and 'kwargs' (see above).
 
     # Create an object given a configuration file path:
@@ -64,7 +66,7 @@ If the 'conf' argument is a string that represents the path to an existing file,
     print (gp2.path) # print the grandparent's path
     
 
-#### create in other ways
+##### create in other ways
 Built-in python classes can also be created.
     
     # Example: create built-in objects using base.create()
@@ -85,17 +87,17 @@ Although it's technically possible to pass a type (rather than a string) as the 
 
 # Type-Related Functions
 
-##### `typestr(x)`
+###### `typestr(x)`
 
 Returns a string in format 'package.module.class' for the given type or object 'x'.
 
 
-##### `isproxy(x)`
+###### `isproxy(x)`
 
 Returns True if the given object 'x' is a proxy, else False.
 
 
-##### `proxify(o)`
+###### `proxify(o)`
 
 Return argument 'o' if it's a proxy, else create and return a proxy to o.
 
@@ -104,19 +106,19 @@ Return argument 'o' if it's a proxy, else create and return a proxy to o.
 # Debug Functions
 
 
-##### `debug(debug=True, showtb=False)`
+###### `debug(debug=True, showtb=False)`
 
 Pyro exceptions typically pack as much data as possible into a dict to facilitate more informative debugging and logging messages as well as a control/sense/response style of analysis and reaction. Unfortunately, python's default exception handling doesn't display this style of error information in an easy-to-read way, so an optional exception handling hook is included in the base module to help with debugging in the interpreter.
 
 The debug function controls a specialized debug hook that shows uncaught exceptions in a nice format. Call `debug(True)` to start using the base module's debug hook, and `debug(False)` to go back to normal. If second argument showtb is True, a traceback will be printed after debug data is displayed by the exception hook.
 
 
-##### `tracebk()`
+###### `tracebk()`
 
 Return current exception's traceback as a list.
 
 
-##### `xdata(rdata={}, **k)`
+###### `xdata(rdata={}, **k)`
 
 The xdata function is intended for use within an except clause. It's job is to package built-in exception data along with additional data in a dict that can be used by the software for self-analysis.  It merges any given keyword args, exception type, args, and traceback values with the given dict 'rdata', placing all information into a new dict suitable for display by the Debug class, then returns the dict.
 
@@ -124,7 +126,8 @@ The xdata function is intended for use within an except clause. It's job is to p
 
 # Classes
 
-With the exception of `Path`, the classes defined in the base module are generally intended for support functionality.
+With the exception of Path, the classes defined in the base module are generally intended for support functionality.
+
 
 ## `Path(object)`
 
@@ -134,7 +137,7 @@ The base.Path class represents a file system paths, providing information about 
     myPath = base.Path("~/Documents/mystuff.txt")
     
 
-##### `parent property`
+###### `parent property`
 
 The parent property returns the absolute path of this object's parent directory.
 
@@ -143,7 +146,7 @@ The parent property returns the absolute path of this object's parent directory.
     print (myPath.parent)
     
 
-##### `path property`
+###### `path property`
 
 The path property returns the absolute path set for this Path object. The path of an object may be changed by setting the path property. If indicated, 
 
@@ -152,45 +155,45 @@ The path property returns the absolute path set for this Path object. The path o
     print  (myPath.path)
     
 
-##### `exists(self, path=None)`
+###### `exists(self, path=None)`
 
-Returns True if the path of this Path object exists in the file system, else False. If a `path` argument is included, the given path is checked instead. If the path is relative, it is checked relative to this Path object's current path.
+Returns True if the path of this Path object exists in the file system, else False. If a 'path' argument is included, the given path is checked instead. If the path is relative, it is checked relative to this Path object's current path.
 
 
-##### `isfile(self, path=None)`
-
-Returns True if path is a directory.
-	
-
-##### `isdir(self, path=None)`
+###### `isfile(self, path=None)`
 
 Returns True if path is a directory.
 
 
-##### `islink(self, path=None)`
+###### `isdir(self, path=None)`
 
-Returns True if `path` is a symbolic link.
-
-	
-##### `ismount(self, path=None)`
-
-Returns True if `path` is a mount point.
-
-	
-##### `touch(self, path=None, times=None)`
-
-Touch file at `path`. Argument `times` applies to os.utime().
-
-	
-##### `merge(self, path)`
-
-Returns the given `path` relative to `self.path`.
+Returns True if path is a directory.
 
 
+###### `islink(self, path=None)`
 
-##### `open(self, mode='r', **k)`
+Returns True if 'path' is a symbolic link.
 
-Open file at `self.path` with codecs.open(), or with the built-in `open` function if `mode` includes a 'b'. All kwargs are passed for either option, so use only those that are appropriate to the given mode.
+
+###### `ismount(self, path=None)`
+
+Returns True if 'path' is a mount point.
+
+
+###### `touch(self, path=None, times=None)`
+
+Touch file at 'path'. Argument 'times' applies to os.utime().
+
+
+###### `merge(self, path)`
+
+Returns the given 'path' relative to self.path.
+
+
+
+###### `open(self, mode='r', **k)`
+
+Open file at self.path with codecs.open(), or with the built-in `open` function if 'mode' includes a 'b'. All kwargs are passed for either option, so use only those that are appropriate to the given mode.
 
 IMPORTANT:
  * Returns an open file pointer; Close it when you're done. 
@@ -202,24 +205,24 @@ IMPORTANT:
 With mode "r" or "w", codecs automatically read/write the BOM where appropriate (assuming you specify the right encoding). However, if you have text to save as encoded bytes, you can do the following so as to save BOM and bytes as encoded:
 
     theFile.write(theBytes, mode="wb")
-		
+
 This insures that byte string (already encoded) are written "as-is", including the BOM if any, and can be read by:
 
     s = theFile.read(encoding="<encoding>")
 
 
-##### `reader(self, mode="r", **k)`
+###### `reader(self, mode="r", **k)`
 
-Open file at `self.path` and return a `Reader`.
+Open file at self.path and return a `Reader` object.
 
 
-##### `writer(self, mode="w", **k)`
+###### `writer(self, mode="w", **k)`
 
-Open file at `self.path` and return a `Writer`.
+Open file at self.path and return a `Writer` object.
 
-##### classmethod `expand(cls, path=None, **k)`
+###### classmethod `expand(cls, path=None, **k)`
 
-Returns an absolute path for the given argument `path`.
+Returns an absolute path for the given argument 'path'.
 
 Keyword argument 'affirm' provides control over actions to be taken if the given path is invalid. Valid options are:
  * checkpath - **default**; raise an exception if parent path does not exist.
@@ -234,50 +237,49 @@ To ignore all validation, pass affirm=None.
 
 ## `Stream(object)`
 
-The `Stream` class is the base for `Reader` and `Writer`, which are returned by `Path` objects' `reader()` and `writer()` methods. `Stream` objects automatically close their stream when deleted. These classes are intended strictly as a way to ensure open file pointers returned by `reader()` and `writer()` methods get closed after use.
+The `Stream` class is the base for the `Reader` and `Writer` classes, which are returned by `Path` objects' `reader()` and `writer()` methods. `Stream` objects automatically close their stream when deleted. These classes are intended strictly as a way to ensure open file pointers returned by `reader()` and `writer()` methods get closed after use.
 
-##### `stream property`
+###### `stream property`
 
 Returns the stream object.
-	
-##### `close(self)`
+
+###### `close(self)`
 
 Close the stream object.
 
 
 ## `Reader(Stream)`
 
-##### `read(self, *a)`
+###### `read(self, *a)`
 
 Calls the stream method passing any arguments along. Specify a positive integer value to read only a given number of bytes.
 
 
 ## `Writer(Stream)`
 
-##### `write(self, data)`
+###### `write(self, data)`
 
 Write the given data to this stream at its current position.
 
 
 
 
+###### `Config(Path)`
 
-
-## `Config(Path)`
-	
 To create a Config object, pass the path to a configuration file and any keyword arguments that should be used to open the file.
 
     confObject = base.Config("config.json", encoding='utf-8')
 
 
-## `write(self, data)`
+###### `write(self, data)`
 
 Write the given 'data' to this object's file path as JSON.
 
 
-## `read(self)`
+###### `read(self)`
 
 Read config from this object's file path. Config files must contain the Python or JSON text representation of a simple python object (typically `dict`).
+
 
 
 
@@ -287,33 +289,34 @@ Read config from this object's file path. Config files must contain the Python o
 
 
 
+
 ## `Factory(object)`
 
-The `Factory` class is used by the `create` function to create objects. It's typically best to use the create method to generate any object you need, but in come cases it may be preferable to use a `Factory` object instead.
+The `Factory` class is used by the create function to create objects. It's typically best to use the `create()` method to generate any object you need, but in come cases it may be preferable to use a `Factory` object instead.
 
 Create a `Factory` object by passing the type of object as a string or python type, along with any arguments and keyword args necessary.
 
     # store a factory object as a variable
     f = base.Factory('package.module.class', arg1, arg2, kwarg1='some value')
 
-Alternately, a `Factory` may be created by passing a python `dict` with keys `type`, `args`, and `kwargs`
+Alternately, a `Factory` may be created by passing a python dict with keys 'type', 'args', and 'kwargs'.
 
     f = base.Factory(dict(type="str", args=["Hello, World!"]))
 
 By either method, it's advisable to specify type as a string, rather than by passing an actual type.
 
 
-##### `type property`
+###### `type property`
 
 Returns the object type that this factory will generate. Read Only.
-	
-	
-##### `create(self, *args, **kwargs)`
 
-The `create` method loads a module (if necessary), then creates and returns an object as described by constructor arguments and keyword args. If arguments and/or keyword args are given here, they will replace the arguments and/or kwargs specified to the constructor. 
-	
-	
-##### ` __call__(self, *a, **k)`
 
-It's sometimes convenient to use a factory object's `__call__` method rather than create. There is no functional difference.
+###### `create(self, *args, **kwargs)`
 
+The `create()` method loads a module (if necessary), then creates and returns an object as described by constructor arguments and keyword args. If arguments and/or keyword args are given here, they will replace the arguments and/or kwargs specified to the constructor. 
+
+
+
+###### ` __call__(self, *a, **k)`
+
+It's sometimes convenient to use a factory object's `__call__()` method rather than create. There is no functional difference.
