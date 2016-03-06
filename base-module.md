@@ -3,7 +3,9 @@ The pyro.base package init file contains the most basic functions, classes, type
 Contents:
  * [Functions](#functions)
  * [Type-related Functions](#type-related-functions)
- * [[Debug Functions|debug-functions]]
+ * [Debug Functions](#debug-functions)
+ * [Classes](#classes)
+
 
 # Functions
 
