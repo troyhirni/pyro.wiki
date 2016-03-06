@@ -1,11 +1,13 @@
 The pyro.base package init file contains the most basic functions, classes, type definitions, and value definitions - those that are needed by all sub-modules, as well as additional packages planned for inclusion in the pyro project.
 
+Contents:
+ * [Functions](#Functions)
+
 # Functions
 
-### `config (path, data=None)`
+##### `config (path, data=None)`
 The config function reads and writes JSON data from text files on disk. If the second argument 'data' is specified, it must be a python object to be written to the file specified by the first argument, 'path'. If the second argument is not included, the file at 'path' will be read, parsed, and returned as a python object.
 
-**Example:**
     from pyro import base
     
     # write dict to config file as JSON
@@ -19,37 +21,34 @@ The config function reads and writes JSON data from text files on disk. If the s
 When reading, the config function can parse text files in the form of the python text representation of a python object (such as dict, array, string, integer, etc...) This is very convenient if you want to include comments in your config files. Note also that when config() writes data, the result is a pure JSON text file so the comments will be lost and python symbols such as 'None' and 'true' will be converted to their JSON equivalent (eg..., 'null', 'true', etc...)
 
 
-
-### `create (conf, *args, **kwargs)`
+##### `create (conf, *args, **kwargs)`
 
 The config function returns an object as specified by arguments and keyword args. There are several ways to use create, some of which are documented by example below.
+
 
 #### create by string description
 The create function can accept a string description of a class as the 'conf' argument, and any additional required arguments (as well as keyword args).
 
-**Example** - create a Path object that points to the parent directory:
-
+    # Create a Path object that points to the parent directory:
     from pyro import base
     p = base.create('pyro.base.Path', '..')
     print (p.path) # print the parent directory's path
-
+    
 
 #### create with config dict
 The 'conf' argument may also be a python dict containing a 'type' key and (optionally) 'args' and 'kwargs' keys, which will be passed to the given object's constructor when it's created.
 
-**Example** - Create an object given a configuration dict:
-
+    # Create an object given a configuration dict:
     from pyro import base
     conf = dict(type='pyro.base.Path', args=['../..'])
     gp = base.create(conf)
     print (gp.path) # print the grandparent's path
-
+    
 
 #### create with config file path
 If the 'conf' argument is a string that represents the path to an existing file, that file will be taken as a config file. Config files given to the create() function should be the JSON (or python) text representation of a dict with keys 'type', 'args', and 'kwargs' (see above).
 
-**Example** - Create an object given a configuration file path
-
+    # Create an object given a configuration file path:
     from pyro import base
     
     # write a config file for the sake of this example
@@ -59,13 +58,12 @@ If the 'conf' argument is a string that represents the path to an existing file,
     # create the object given config file path
     gp2 = base.create('test.conf')
     print (gp2.path) # print the grandparent's path
-
+    
 
 #### create in other ways
 Built-in python classes can also be created.
-
-**Example**
-
+    
+    # Example: create built-in objects using base.create()
     from pyro import base
     
     # create by string...
@@ -74,24 +72,26 @@ Built-in python classes can also be created.
     # ...could be handy in a config file
     conf = dict(type="datetime.timedelta", kwargs=dict(hours=9, minutes=4))
     print (base.create(conf))
+    
 
-
-IMPORTANT NOTE:
+**IMPORTANT NOTE:**
 Although it's technically possible to pass a type (rather than a string) as the 'conf' argument, this should be strictly avoided in code because it will interfere with some important features that are coming soon.
 
 
 
 # Type Related Functions
 
-### typestr(x)
+##### `typestr(x)`
 
-Returns a string in format 'package.module.class' for the given type or object, 'x'.
+Returns a string in format 'package.module.class' for the given type or object 'x'.
 
-### isproxy(x):
+
+##### `isproxy(x)`
 
 Returns True if the given object 'x' is a proxy, else False.
 
-### proxify(o):
+
+##### `proxify(o)`
 
 Return argument 'o' if it's a proxy, else create and return a proxy to o.
 
@@ -99,19 +99,20 @@ Return argument 'o' if it's a proxy, else create and return a proxy to o.
 
 # Debug Functions
 
-### debug(debug=True, showtb=False)
+
+##### `debug(debug=True, showtb=False)`
 
 Pyro exceptions typically pack as much data as possible into a dict to facilitate more informative debugging and logging messages as well as a control/sense/response style of analysis and reaction. Unfortunately, python's default exception handling doesn't display this style of error information in an easy-to-read way, so an optional exception handling hook is included in the base module to help with debugging in the interpreter.
 
 The debug function controls a specialized debug hook that shows uncaught exceptions in a nice format. Call `debug(True)` to start using the base module's debug hook, and `debug(False)` to go back to normal. If second argument showtb is True, a traceback will be printed after debug data is displayed by the exception hook.
 
 
-### tracebk()
+##### `tracebk()`
 
 Return current exception's traceback as a list.
 
 
-### xdata(rdata={}, **k)
+##### `xdata(rdata={}, **k)`
 
 The xdata function is intended for use within an except clause. It's job is to package built-in exception data along with additional data in a dict that can be used by the software for self-analysis.  It merges any given keyword args, exception type, args, and traceback values with the given dict 'rdata', placing all information into a new dict suitable for display by the Debug class, then returns the dict.
 
@@ -124,13 +125,11 @@ The xdata function is intended for use within an except clause. It's job is to p
 
 The base.Path class represents a file system paths, providing information about the path's object and facilitating the opening, reading, and writing of files. To create a Path object, pass a full or partial path to the `Path()` constructor.
 
-Example:
-
     from pyro import base
     myPath = base.Path("~/Documents/mystuff.txt")
     
 
-### parent property
+##### `parent property`
 
 The parent property returns the absolute path of this object's parent directory.
 
@@ -139,7 +138,7 @@ The parent property returns the absolute path of this object's parent directory.
     print (myPath.parent)
     
 
-### path property
+##### `path property`
 
 The path property returns the absolute path set for this Path object. The path of an object may be changed by setting the path property.
 
@@ -148,57 +147,54 @@ The path property returns the absolute path set for this Path object. The path o
     print  (myPath.path)
     
 
-### `exists(self, path=None)`
+##### `exists(self, path=None)`
 
 Returns True if the path of this Path object exists in the file system, else False. If a `path` argument is included, the given path is checked instead. If the path is relative, it is checked relative to this Path object's current path.
 
 
-### `isfile(self, path=None)`
+##### `isfile(self, path=None)`
 
 Returns True if path is a directory.
 	
 
-### `isdir(self, path=None)`
+##### `isdir(self, path=None)`
 
 Returns True if path is a directory.
 
 
-### `islink(self, path=None)`
+##### `islink(self, path=None)`
 
-Returns True if path is a symbolic link.
-
-	
-### `ismount(self, path=None)`
-
-Returns True if path is a mount point.
+Returns True if `path` is a symbolic link.
 
 	
-### `touch(self, path=None, times=None)`
+##### `ismount(self, path=None)`
 
-Touch file at path. Arg times applies to os.utime().
+Returns True if `path` is a mount point.
 
 	
-### `merge(self, path)`
+##### `touch(self, path=None, times=None)`
 
-Returns the given path relative to self.path.
+Touch file at `path`. Argument `times` applies to os.utime().
+
+	
+##### `merge(self, path)`
+
+Returns the given `path` relative to `self.path`.
 
 
 
-### `open(self, mode='r', **k)`
+##### `open(self, mode='r', **k)`
 
-Open file at self.path with codecs.open(), or with the built-in open function if mode includes a 'b'. All kwargs are passed for either option, so use only those that are appropriate to the given mode.
+Open file at `self.path` with codecs.open(), or with the built-in `open` function if `mode` includes a 'b'. All kwargs are passed for either option, so use only those that are appropriate to the given mode.
 
 IMPORTANT:
  * Returns an open file pointer; Close it when you're done. 
- * To read binary data: theFile.read(mode="rb")
- * To read unicode text: theFile.read(encoding="<encoding>")
- * To write binary data: theFile.write(theBytes, mode="wb")
- * To write unicode text: theFile.write(s, encoding="<encoding>")
+ * To read binary data: `theFile.read(mode="rb")`
+ * To read unicode text: `theFile.read(encoding="<encoding>")`
+ * To write binary data: `theFile.write(theBytes, mode="wb")`
+ * To write unicode text: `theFile.write(s, encoding="<encoding>")`
 
-With mode "r" or "w", codecs automatically read/write the BOM
-where appropriate (assuming you specify the right encoding). 
-However, if you have text to save as encoded bytes, you can 
-do the following so as to save BOM and bytes as encoded:
+With mode "r" or "w", codecs automatically read/write the BOM where appropriate (assuming you specify the right encoding). However, if you have text to save as encoded bytes, you can do the following so as to save BOM and bytes as encoded:
 
     theFile.write(theBytes, mode="wb")
 		
@@ -207,18 +203,18 @@ This insures that byte string (already encoded) are written "as-is", including t
     s = theFile.read(encoding="<encoding>")
 
 
-### `reader(self, mode="r", **k)`
+##### `reader(self, mode="r", **k)`
 
-Open file at self.path and return a Reader.
+Open file at `self.path` and return a `Reader`.
 
 
-### `writer(self, mode="w", **k)`
+##### `writer(self, mode="w", **k)`
 
-Open file at self.path and return a Writer.
+Open file at `self.path` and return a `Writer`.
 
-### classmethod `expand(cls, path=None, **k)`
+##### classmethod `expand(cls, path=None, **k)`
 
-Returns an absolute path for the given argument 'path'.
+Returns an absolute path for the given argument `path`.
 
 Keyword 'affirm' lets you assign (or restrict) actions to be taken if the given path does not exist. 
  * checkpath - default; raise if parent path does not exist.
