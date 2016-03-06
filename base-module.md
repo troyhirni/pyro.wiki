@@ -1,4 +1,4 @@
-The pyro.base package init file contains the most basic functions, classes, type definitions, and value definitions - those that are needed by all sub-modules, as well as additional packages planned for inclusion in the pyro project.
+The pyro.base package init file contains the most basic functions, classes, type definitions, and value definitions needed by most or all modules within the base package, as well as additional packages planned for inclusion in the pyro project. This organization will (hopefully) help facilitate key strategies, including: use of unicode text, JSON as a storage and transmission format, and detail-rich exception information across the entire project.
 
 Contents:
  * [Functions](#functions)
@@ -124,6 +124,7 @@ The xdata function is intended for use within an except clause. It's job is to p
 
 # Classes
 
+With the exception of `Path`, the classes defined in the base module are generally intended for support functionality.
 
 ## `Path(object)`
 
@@ -144,7 +145,7 @@ The parent property returns the absolute path of this object's parent directory.
 
 ##### `path property`
 
-The path property returns the absolute path set for this Path object. The path of an object may be changed by setting the path property.
+The path property returns the absolute path set for this Path object. The path of an object may be changed by setting the path property. If indicated, 
 
     print  (myPath.path)
     myPath.path = myPath.parent
@@ -220,11 +221,99 @@ Open file at `self.path` and return a `Writer`.
 
 Returns an absolute path for the given argument `path`.
 
-Keyword 'affirm' lets you assign (or restrict) actions to be taken if the given path does not exist. 
- * checkpath - default; raise if parent path does not exist.
+Keyword argument 'affirm' provides control over actions to be taken if the given path is invalid. Valid options are:
+ * checkpath - **default**; raise an exception if parent path does not exist.
  * checkdir - raise if full given path does not exist.
  * makepath - create parent path as directory if none exists.
  * makedirs - create full path as directory if none exists.
  * touch - create a file at the given path if none exists.
 
 To ignore all validation, pass affirm=None.
+
+
+
+## `Stream(object)`
+
+The `Stream` class is the base for `Reader` and `Writer`, which are returned by `Path` objects' `reader()` and `writer()` methods. `Stream` objects automatically close their stream when deleted. These classes are intended strictly as a way to ensure open file pointers returned by `reader()` and `writer()` methods get closed after use.
+
+##### `stream property`
+
+Returns the stream object.
+	
+##### `close(self)`
+
+Close the stream object.
+
+
+## `Reader(Stream)`
+
+##### `read(self, *a)`
+
+Calls the stream method passing any arguments along. Specify a positive integer value to read only a given number of bytes.
+
+
+## `Writer(Stream)`
+
+##### `write(self, data)`
+
+Write the given data to this stream at its current position.
+
+
+
+
+
+
+## `Config(Path)`
+	
+To create a Config object, pass the path to a configuration file and any keyword arguments that should be used to open the file.
+
+    confObject = base.Config("config.json", encoding='utf-8')
+
+
+## `write(self, data)`
+
+Write the given 'data' to this object's file path as JSON.
+
+
+## `read(self)`
+
+Read config from this object's file path. Config files must contain the Python or JSON text representation of a simple python object (typically `dict`).
+
+
+
+## `JSONDisplay(json.JSONEncoder)`
+
+`JSONDisplay` handles unparsable types by returning their representation to be stored as a string. It's used by config to format output when writing JSON config files, and will be used by many forthcoming modules.
+
+
+
+## `Factory(object)`
+
+The `Factory` class is used by the `create` function to create objects. It's typically best to use the create method to generate any object you need, but in come cases it may be preferable to use a `Factory` object instead.
+
+Create a `Factory` object by passing the type of object as a string or python type, along with any arguments and keyword args necessary.
+
+    # store a factory object as a variable
+    f = base.Factory('package.module.class', arg1, arg2, kwarg1='some value')
+
+Alternately, a `Factory` may be created by passing a python `dict` with keys `type`, `args`, and `kwargs`
+
+    f = base.Factory(dict(type="str", args=["Hello, World!"]))
+
+By either method, it's advisable to specify type as a string, rather than by passing an actual type.
+
+
+##### `type property`
+
+Returns the object type that this factory will generate. Read Only.
+	
+	
+##### `create(self, *args, **kwargs)`
+
+The `create` method loads a module (if necessary), then creates and returns an object as described by constructor arguments and keyword args. If arguments and/or keyword args are given here, they will replace the arguments and/or kwargs specified to the constructor. 
+	
+	
+##### ` __call__(self, *a, **k)`
+
+It's sometimes convenient to use a factory object's `__call__` method rather than create. There is no functional difference.
+
