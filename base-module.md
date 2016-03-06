@@ -1,7 +1,9 @@
 The pyro.base package init file contains the most basic functions, classes, type definitions, and value definitions - those that are needed by all sub-modules, as well as additional packages planned for inclusion in the pyro project.
 
 Contents:
- * [Functions](#Functions)
+ * [Functions](#functions)
+ * [Type-related Functions](#type-related-functions)
+ * [[Debug Functions|#debug-functions]]
 
 # Functions
 
@@ -79,7 +81,7 @@ Although it's technically possible to pass a type (rather than a string) as the 
 
 
 
-# Type Related Functions
+# Type-Related Functions
 
 ##### `typestr(x)`
 
