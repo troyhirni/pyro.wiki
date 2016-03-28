@@ -45,9 +45,22 @@ The purpose of the base.database module is to provide a way to write python code
     
 This example will work just as well if the configuration is specified as the file path to a text file representing the same data structure in JSON or python format.
 
-   # ...where db.conf contains the JSON representation of the above example's dict.
-   db = database.Database("~/myapp/config/db.conf")
+    # ...where db.conf contains the JSON representation of the above example's dict.
+    db = database.Database("~/myapp/config/db.conf")
 
+The use of such text file database configurations will allow applications to work with a variety database management systems without specializing python code for each. By allowing a dict to be passed directly, a database configuration can be extracted from a more general application config file.
+
+    from pyro import base 
+    
+    # import full application config from a file
+    appconfig = base.config("~/myapp/config.json")
+    
+    # extract the db config from the app config file's dict
+    dbconfig = appconfig['dbconf']
+    
+    # now use it to create the app's database
+    from pyro.base import database
+    db = database.Database(dbconfig)
 
 
 
