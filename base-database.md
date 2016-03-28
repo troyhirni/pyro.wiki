@@ -8,13 +8,48 @@ There are several ways to create a `Database` object. The simplest way is to pas
     from pyro.base import database
     db = database.Database(path="path/to/database.db")
 
-This will create an Sqlite3 database at the specified path (if one doesn't already exist). You can specify the module if you like by including that using the 'mod' keyword argument.
+This will create an sqlite3 database at the specified path (if one doesn't already exist). You can specify the module if you like by including that using the 'mod' keyword argument. The specified module must implement the DB API 2.0.
 
     from pyro.base import database
     db = database.Database(mod='sqlite3', path='test.db')
 
+These simple examples are included as a convenience for simple situations such as for temporary use in the interpreter or for quick one time use scripts, but are not recommended for use in an application intended for distribution.
 
->>> Under construction... more to come.
+The purpose of the base.database module is to provide a way to write python code without being limited to the sql syntax requirements of any given DBMS. To facilitate this, the recommended argument for the Database constructor is a python dict specifying the module, a file system path (if necessary), any additional arguments required by the dbms, and a set of sql queries for creating and using the database.
+
+    from pyro.base import database
+    
+    # CONFIG DICT
+    dbconfig = {
+      # module
+      'mod' = 'sqlite3',
+      
+      # path to database file
+      'path' = "~/myapp/data/myappdb.sqlite3",
+      
+      # sql queries suitable to the given module
+      'sql' = {
+        'create' : [
+          "create table myTable (racehorse, wins)",
+          "create unique index myIndex on myTable (racehorse)" 
+        ],
+        'op' : {
+          "add-horse" : "insert into myTable values (%, %)",
+          "set-wins" : "update myTable set wins = % where racehorse = %"
+        }
+      }
+    }
+    
+    # CREATE OBJECT
+    db = database.Database(dbconfig)
+    
+This example will work just as well if the configuration is specified as the file path to a text file representing the same data structure in JSON or python format.
+
+   # ...where db.conf contains the JSON representation of the above example's dict.
+   db = database.Database("~/myapp/config/db.conf")
+
+
+
 
 ###### `open(self)`
 
