@@ -22,13 +22,13 @@ The purpose of the base.database module is to provide a way to write python code
     # CONFIG DICT
     dbconfig = {
       # module
-      'mod' = 'sqlite3',
+      'mod' : 'sqlite3',
       
       # path to database file
-      'path' = "~/myapp/data/myappdb.sqlite3",
+      'path' : "~/myapp/data/myappdb.sqlite3",
       
       # sql queries suitable to the given module
-      'sql' = {
+      'sql' : {
         'create' : [
           "create table myTable (racehorse, wins)",
           "create unique index myIndex on myTable (racehorse)" 
