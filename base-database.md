@@ -66,10 +66,45 @@ The use of such text file database configurations will allow applications to wor
 
 ###### `open(self)`
 
+Open the database as configured.
+
     db.open()
+    
 
 
 
+###### `close(self)`
+
+Close the database.
+
+
+###### `execute(self, *args)`
+
+Covers the module's `execute()` method, passing any arguments along.
+
+
+###### `executemany(self, *args)`
+
+Covers the module's `executemany()` method, passing any arguments along.
+
+
+###### `cursor(self)`
+
+Covers the module's `cursor()` method.
+
+
+###### `commit(self)`
+
+Covers the module's `commit()` method.
+
+
+###### `rollback(self)`
+
+Covers the module's `rollback()` method.
+
+
+
+---
 
 
 
