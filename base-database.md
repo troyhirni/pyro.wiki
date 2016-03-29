@@ -61,16 +61,47 @@ The use of such text file database configurations will allow applications to wor
     # now use it to create the app's database
     from pyro.base import database
     db = database.Database(dbconfig)
+    
 
 
+### Properties
+		
+		
+###### active
+Returns True if the database object's connection is open, else False.
+		
+		
+###### con
+Returns the database object's connection if it's open (active), else None.
+		
+		
+###### mod
+Returns the module this database object uses.
+		
+		
+###### modname
+Returns the name of the module this database object uses.
+		
+		
+###### path
+Returns the path to the database file if the DBMS uses a database file, else None.
+		
+		
+###### sql
+Returns a dict containing sql statements this database object uses.
+		
+		
+###### op
+Returns a dict containing operational sql statements this database object uses.
+    
 
+
+### Methods
+		
+		
 ###### `open(self)`
 
 Open the database as configured.
-
-    db.open()
-    
-
 
 
 ###### `close(self)`
@@ -103,7 +134,31 @@ Covers the module's `commit()` method.
 Covers the module's `rollback()` method.
 
 
+###### `execute(self, *args)`
 
+Covers the module's `execute()` method.
+
+
+###### `executemany(self, *args)`
+
+Covers the module's `executemany()` method.
+
+
+###### `cursor(self)`
+
+Covers the module's `cursor()` method.
+
+
+###### `commit(self)`
+
+Covers the module's `commit()` method.
+
+
+###### `rollback(self)`
+
+Covers the module's `rollback()` method.
+	
+	
 ---
 
 
