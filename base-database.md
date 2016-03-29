@@ -157,8 +157,60 @@ Covers the module's `commit()` method.
 ###### `rollback(self)`
 
 Covers the module's `rollback()` method.
-	
-	
+    
+
+
+### Methods - Mid-Level
+
+
+###### `query(self, sql, *args)`
+		
+Execute query with given args; Rollback on error.	
+
+
+###### `qmany(self, sql, *args)`
+		
+Just like query, but uses executemany.
+
+*Equal to:*
+        try:
+            return self.executemany(sql, *args)
+        except Exception:
+            if not self.active:
+                raise Exception('db-inactive', self.xdata())
+            self.__rollback()
+                raise Exception('db-query-err', self.xdata(sql=sql))
+    
+
+
+### Methods - High Level
+
+
+###### `qlist(self, sql, *args)`
+
+Execute list of query strings. On error, rollback.
+
+
+###### `opq(self, sql, *args)`
+
+Pass query name as defined in config in the 'op' section, and any arguments required by the query; Executes the query and  returns a cursor.
+
+
+###### `ops(self, sql, *args)`
+
+Execute a list of queries specified by an op name. This only applies to op values that are lists of queries to execute. On error, rollback.
+    
+
+
+### Methods - Other
+
+
+###### `qlist(self, sql, *args)`
+
+Return a dict containing debug information.
+
+
+
 ---
 
 
