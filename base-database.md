@@ -221,7 +221,7 @@ Execute a list of queries specified by an op name. This only applies to op value
 ### Methods - Other
 
 
-###### `qlist(self, sql, *args)`
+###### `xdata(self, sql, *args)`
 
 Return a dict containing debug information.
 
