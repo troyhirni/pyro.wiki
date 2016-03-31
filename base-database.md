@@ -1,19 +1,19 @@
-The `base.database` module defines a simple `Database` class intended to facilitate support of a variety of DBMS without changing python code.
+The `base.database` module defines a simple `Database` class that covers DB API 2.0 methods. It's primary purpose is to facilitate support for a variety of DBMS without changing python code by separating all SQL statements into a configuration file. This is not required, though, and traditional methods are included as they're helpful for development.
 
 
 ## `Database(object)`
 
-There are several ways to create a `Database` object. The simplest way is to pass a 'path' keyword argument to the class constructor:
+The simplest way to create a `Database` object is to pass a 'path' keyword argument to the class constructor:
 
     from pyro.base import database
     db = database.Database(path="path/to/database.db")
 
-This will create an sqlite3 database at the specified path (if one doesn't already exist). You can specify the module if you like by including that using the 'mod' keyword argument. The specified module must implement the DB API 2.0.
+This will create an sqlite3 database at the specified path (if one doesn't already exist). You can specify the module by including that using the 'mod' keyword argument. The specified module must implement the DB API 2.0.
 
     from pyro.base import database
     db = database.Database(mod='sqlite3', path='test.db')
 
-These simple examples are included as a convenience for simple situations such as for temporary use in the interpreter or for quick one time use scripts, but are not recommended for use in an application intended for distribution.
+These examples are useful in simple situations such as for temporary use in the interpreter or for quick one time use scripts, but are not recommended for use in an application intended for distribution.
 
 The purpose of the base.database module is to provide a way to write python code without being limited to the sql syntax requirements of any given DBMS. To facilitate this, the recommended argument for the Database constructor is a python dict specifying the module, a file system path (if necessary), any additional arguments required by the dbms, and a set of sql queries for creating and using the database.
 
@@ -69,15 +69,27 @@ The use of such text file database configurations will allow applications to wor
 		
 ###### active
 Returns True if the database object's connection is open, else False.
+
+        if not db.active:
+            db.open()
+
 		
 		
 ###### con
 Returns the database object's connection if it's open (active), else None.
+
+        # get the object's DB API 2.0 connection object
+        db_connection = db.con
+        
 		
 		
 ###### mod
 Returns the module this database object uses.
-		
+
+        # find out how thread-safe a module's databases are
+        print (db.mod.threadsafety)
+        
+	
 		
 ###### modname
 Returns the name of the module this database object uses.
@@ -89,16 +101,20 @@ Returns the path to the database file if the DBMS uses a database file, else Non
 		
 ###### sql
 Returns a dict containing sql statements this database object uses.
-		
-		
+
+
 ###### op
 Returns a dict containing operational sql statements this database object uses.
-    
+
+        # view an operational sql statement string by name
+        print (db.op['add-horse'])
+        
 
 
 ### Methods
-		
-		
+
+
+
 ###### `open(self)`
 
 Open the database as configured.
