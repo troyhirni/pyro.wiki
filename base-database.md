@@ -34,8 +34,8 @@ The purpose of the base.database module is to provide a way to write python code
           "create unique index myIndex on myTable (racehorse)" 
         ],
         'op' : {
-          "add-horse" : "insert into myTable values (%, %)",
-          "set-wins" : "update myTable set wins = % where racehorse = %"
+          "add-horse" : "insert into myTable values (?, ?)",
+          "set-wins" : "update myTable set wins = % where racehorse = ?"
         }
       }
     }
