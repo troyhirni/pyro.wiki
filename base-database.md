@@ -176,9 +176,6 @@ Covers the module's `rollback()` method.
     
 
 
-### Methods - Mid-Level
-
-
 ###### `query(self, sql, *args)`
 		
 Execute query with given args; Rollback on error.	
@@ -188,18 +185,6 @@ Execute query with given args; Rollback on error.
 		
 Just like query, but uses executemany.
 
-*Equal to:*
-        try:
-            return self.executemany(sql, *args)
-        except Exception:
-            if not self.active:
-                raise Exception('db-inactive', self.xdata())
-            self.__rollback()
-                raise Exception('db-query-err', self.xdata(sql=sql))
-    
-
-
-### Methods - High Level
 
 
 ###### `qlist(self, sql, *args)`
@@ -207,15 +192,25 @@ Just like query, but uses executemany.
 Execute list of query strings. On error, rollback.
 
 
-###### `opq(self, sql, *args)`
+###### `opq(self, opName, *args)`
 
 Pass query name as defined in config in the 'op' section, and any arguments required by the query; Executes the query and  returns a cursor.
+
+        db = database.Database(dbconfig)
+        db.open()
+        db.opq('add-horse', ('won-one', 1))
+        db.opq('add-horse', ('tutu', 1))
+        
 
 
 ###### `ops(self, sql, *args)`
 
 Execute a list of queries specified by an op name. This only applies to op values that are lists of queries to execute. On error, rollback.
-    
+
+        db = database.Database(dbconfig)
+        db.open()
+        db.ops('add-horse', (('won-one', 1), ('tutu', 1)))
+        
 
 
 ### Methods - Other
