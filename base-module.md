@@ -22,14 +22,14 @@ The config function reads and writes JSON data from text files on disk. If the s
     
 
 **NOTES:** 
-When reading, the config function can parse text files in the form of the python text representation of a python object (such as dict, array, string, integer, etc...) This is very convenient if you want to include comments in your config files. Note also that when config() writes data, the result is a pure JSON text file so the comments will be lost and python symbols such as 'None' and 'true' will be converted to their JSON equivalent (eg..., 'null', 'true', etc...)
+When reading, the config function can parse text files in the form of the python text representation of a python object (such as dict, array, string, integer, etc...) This is very convenient if you want to include comments in your config files. Note also that when config() writes data, the result is a pure JSON text file so the comments will be lost and python symbols such as `None` and `True` will be converted to their JSON equivalent (eg..., `null`, `true`, etc...)
 
 ***
 
 
 ###### `create (conf, *args, **kwargs)`
 
-The config function returns an object as specified by arguments and keyword args. There are several ways to use create, some of which are documented by example below.
+The create function returns an object as specified by arguments and keyword args. There are several ways to use create, some of which are documented by example below.
 
 
 ##### create by string description
