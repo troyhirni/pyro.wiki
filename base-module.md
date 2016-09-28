@@ -292,15 +292,16 @@ Read config from this object's file path. Config files must contain the Python o
 
 ## `Factory(object)`
 
-The `Factory` class is used by the create function to create objects. It's typically best to use the `create()` method to generate any object you need, but in come cases it may be preferable to use a `Factory` object instead.
+The `Factory` class is used by the create function to create objects. It's typically best to use the `create()` method to generate any object you need, but in some cases it may be preferable to use a `Factory` object instead.
 
 Create a `Factory` object by passing the type of object as a string or python type, along with any arguments and keyword args necessary.
 
     # store a factory object as a variable
     f = base.Factory('package.module.class', arg1, arg2, kwarg1='some value')
 
-Alternately, a `Factory` may be created by passing a python dict with keys 'type', 'args', and 'kwargs'.
+Alternately, a `Factory` may be created by passing a python dict with keys 'type' (which is required) and 'args' and 'kwargs' (if required or desired).
 
+    # type is always required, but the optional args might be important to add
     f = base.Factory(dict(type="str", args=["Hello, World!"]))
 
 By either method, it's advisable to specify type as a string, rather than by passing an actual type.
@@ -308,7 +309,7 @@ By either method, it's advisable to specify type as a string, rather than by pas
 
 ###### `type property`
 
-Returns the object type that this factory will generate. Read Only.
+Returns the object type that this factory will generate. Read-only.
 
 
 ###### `create(self, *args, **kwargs)`
@@ -319,4 +320,4 @@ The `create()` method loads a module (if necessary), then creates and returns an
 
 ###### ` __call__(self, *a, **k)`
 
-It's sometimes convenient to use a factory object's `__call__()` method rather than create. There is no functional difference.
+It might be convenient to use a factory object's `__call__()` method rather than create. There is no functional difference.
